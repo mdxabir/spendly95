@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Spendly" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#080D0A</item>
+        <item name="android:navigationBarColor">#080D0A</item>
+        <item name="android:windowBackground">#080D0A</item>
+    </style>
+</resources>
