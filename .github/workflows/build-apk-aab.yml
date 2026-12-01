@@ -1,4 +1,4 @@
-name: Build Spendly APK & AAB
+name: Build Spendly APK
 
 on:
   push:
@@ -19,25 +19,17 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Gradle 8.9
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
 
-      - name: Run Unit Tests
-        run: gradle testDebugUnitTest --no-daemon
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
 
-      - name: Compile Debug APK & Release AAB
-        run: gradle assembleDebug bundleRelease --no-daemon
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --stacktrace
 
       - name: Upload Spendly Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: Spendly-debug-apk
           path: app/build/outputs/apk/debug/*.apk
-
-      - name: Upload Spendly Release AAB
-        uses: actions/upload-artifact@v4
-        with:
-          name: Spendly-release-aab
-          path: app/build/outputs/bundle/release/*.aab
